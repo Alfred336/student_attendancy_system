@@ -18,11 +18,13 @@ class User {
 
         $row = $this->db->single();
 
-        if ($this->db->rowCount() > 0) {
+        // PDO::rowCount() can be unreliable for SELECT statements with some drivers.
+        // Check the fetched row directly.
+        if ($row) {
             return $row;
-        } else {
-            return false;
         }
+
+        return false;
     }
 
     /**

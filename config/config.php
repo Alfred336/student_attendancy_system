@@ -7,7 +7,7 @@
 define('APPROOT', dirname(dirname(__FILE__)));
 
 // URL Root
-define('URLROOT', 'http://localhost:2000/public');
+define('URLROOT', 'http://localhost:2000');
 
 // Site Name
 define('SITENAME', 'Student Attendance Management System');

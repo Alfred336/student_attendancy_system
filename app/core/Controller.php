@@ -11,7 +11,7 @@ class Controller {
      */
     public function model($model) {
         // Require model file
-        require_once '../app/models/' . $model . '.php';
+        require_once __DIR__ . '/../../app/models/' . $model . '.php';
         // Instantiate model
         return new $model();
     }
@@ -27,8 +27,8 @@ class Controller {
 
         // Require layout files manually inside views if needed, or implement a layout wrapper here
         // We will just require the view, and the view will include header/footer
-        if (file_exists('../app/views/' . $view . '.php')) {
-            require_once '../app/views/' . $view . '.php';
+        if (file_exists(__DIR__ . '/../../app/views/' . $view . '.php')) {
+            require_once __DIR__ . '/../../app/views/' . $view . '.php';
         } else {
             die('View ' . $view . ' does not exist.');
         }

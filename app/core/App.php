@@ -20,12 +20,12 @@ class App {
         // Look in controllers for first value
         if (isset($url[0])) {
             $controllerName = ucwords($url[0]) . 'Controller';
-            if (file_exists('../app/controllers/' . $controllerName . '.php')) {
+            if (file_exists(__DIR__ . '/../../app/controllers/' . $controllerName . '.php')) {
                 // If exists, set as controller
                 $this->currentController = $controllerName;
                 // Unset 0 Index
                 unset($url[0]);
-            } else if (file_exists('../app/controllers/' . ucwords($url[0]) . '.php')) {
+            } else if (file_exists(__DIR__ . '/../../app/controllers/' . ucwords($url[0]) . '.php')) {
                 // Support both 'DashboardController' and 'Dashboard' as URL segments
                 $this->currentController = ucwords($url[0]);
                 unset($url[0]);
@@ -33,7 +33,7 @@ class App {
         }
 
         // Require the controller
-        require_once '../app/controllers/' . $this->currentController . '.php';
+        require_once __DIR__ . '/../../app/controllers/' . $this->currentController . '.php';
 
         // Instantiate controller class
         $this->currentController = new $this->currentController;
